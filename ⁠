@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لنينا ❤️</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transition: all 0.5s ease;
+        }
+        h2 { color: #ff4d6d; margin-bottom: 20px; }
+        input[type="password"] {
+            width: 80%;
+            padding: 12px;
+            border: 2px solid #ffb3c6;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            margin-top: 15px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .hidden-content { display: none; }
+        .love-letter {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #4a4a4a;
+            white-space: pre-line;
+        }
+        .error-msg {
+            color: red;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="box">
+
+    <div id="lock-screen">
+        <h2>أهلاً يا قلبي ❤️</h2>
+        <p style="color: #666;">عشان تشوفي المفاجأة، دخلي الكلمة السرية الخاصة بنا:</p>
+        <input type="password" id="passwordInput" placeholder="اكتبي كلمة السر هنا...">
+        <br>
+        <button onclick="checkPassword()">افتحي الرسالة ✨</button>
+        <div class="error-msg" id="error">الكلمة السرية غلط، حاولي تاني يا عيوني 😉</div>
+    </div>
+
+    <div id="secret-screen" class="hidden-content">
+        <h2>كل سنة وإنتي معاي ❤️</h2>
+        <p class="love-letter">بحبك يا نينا ♥️ .. و بتمنى أعيش حياتي الباقية كلها جنبك و ما أنحرم منك♥️ .. و أحقق لك كل البتتمنيه و ما أزعلك نهائي يا حياتي♥️.</p>
+        <div style="font-size: 40px; margin-top: 20px;">💖✨👩‍❤️‍👨</div>
+    </div>
+
+</<div>
+
+<script>
+    function checkPassword() {
+        var input = document.getElementById('passwordInput').value;
+        var error = document.getElementById('error');
+        
+        // مقارنة كلمة السر
+        if (input === 'Nena is my life') {
+            document.getElementById('lock-screen').style.display = 'none';
+            document.getElementById('secret-screen').style.display = 'block';
+            error.style.display = 'none';
+            document.getElementById('box').style.maxWidth = '600px';
+        } else {
+            error.style.display = 'block';
+        }
+    }
+</script>
+
+</body>
+</html>
